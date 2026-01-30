@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Interview Questions - Study App</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Interactive study app for mastering system design interview questions">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="icon">🏗️</span>
+                    System Design Study
+                </h1>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <!-- Search -->
+                <div class="filter-group search-group">
+                    <label for="searchInput" class="filter-label">Search</label>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Search questions..."
+                        aria-label="Search questions"
+                    >
+                </div>
+
+                <!-- Difficulty Filter -->
+                <div class="filter-group">
+                    <label for="difficultyFilter" class="filter-label">Difficulty</label>
+                    <select id="difficultyFilter" class="filter-select">
+                        <option value="all">All Difficulties</option>
+                        <option value="basic">Basic</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <!-- Seniority Filter -->
+                <div class="filter-group">
+                    <label for="seniorityFilter" class="filter-label">Seniority</label>
+                    <select id="seniorityFilter" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="junior">Junior</option>
+                        <option value="mid">Mid</option>
+                        <option value="senior">Senior</option>
+                        <option value="staff">Staff</option>
+                        <option value="principal">Principal</option>
+                    </select>
+                </div>
+
+                <!-- Clear Filters -->
+                <button id="clearFilters" class="clear-filters-btn">
+                    Clear Filters
+                </button>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-info">
+                <span id="resultsCount" class="results-count">Loading questions...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Question Card -->
+            <article id="questionCard" class="question-card">
+                <!-- Question Header -->
+                <header class="question-header">
+                    <div class="question-meta">
+                        <span id="questionIcon" class="question-icon">🏛️</span>
+                        <span id="questionCategory" class="question-category">System Design</span>
+                    </div>
+                    <div class="question-badges">
+                        <span id="difficultyBadge" class="badge difficulty-badge">Advanced</span>
+                        <span id="seniorityBadge" class="badge seniority-badge">Staff</span>
+                    </div>
+                </header>
+
+                <!-- Question Body -->
+                <div class="question-body">
+                    <h2 id="questionText" class="question-text">
+                        Loading question...
+                    </h2>
+                </div>
+
+                <!-- Answer Section -->
+                <div class="answer-section">
+                    <button id="toggleAnswer" class="toggle-answer-btn">
+                        <span class="toggle-icon">▶</span>
+                        <span class="toggle-text">Show Answer</span>
+                    </button>
+                    <div id="answerContent" class="answer-content hidden">
+                        <div id="answerHtml" class="answer-html">
+                            <!-- Answer HTML will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="progress-indicator">
+                    <span id="viewedIndicator" class="viewed-indicator">
+                        <span class="check-icon">✓</span>
+                        <span class="viewed-text">Viewed</span>
+                    </span>
+                </div>
+            </article>
+
+            <!-- Navigation -->
+            <nav class="navigation">
+                <button id="prevBtn" class="nav-btn nav-btn-prev" aria-label="Previous question">
+                    <span class="nav-arrow">←</span>
+                    <span class="nav-text">Previous</span>
+                </button>
+
+                <div class="question-counter">
+                    <span id="currentQuestion" class="current-num">1</span>
+                    <span class="counter-divider">/</span>
+                    <span id="totalQuestions" class="total-num">0</span>
+                </div>
+
+                <button id="nextBtn" class="nav-btn nav-btn-next" aria-label="Next question">
+                    <span class="nav-text">Next</span>
+                    <span class="nav-arrow">→</span>
+                </button>
+            </nav>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="stats">
+                    <span class="stat">
+                        <strong id="totalQuestionsFooter">0</strong> Total Questions
+                    </span>
+                    <span class="stat-divider">•</span>
+                    <span class="stat">
+                        <strong id="viewedCount">0</strong> Viewed
+                    </span>
+                    <span class="stat-divider">•</span>
+                    <span class="stat">
+                        <strong id="progressPercent">0%</strong> Complete
+                    </span>
+                </div>
+                <div class="keyboard-hints">
+                    <span class="hint">← → Navigate</span>
+                    <span class="hint-divider">•</span>
+                    <span class="hint">Enter Toggle Answer</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading State -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading questions...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorOverlay" class="error-overlay hidden">
+        <div class="error-content">
+            <span class="error-icon">⚠️</span>
+            <h2>Oops! Something went wrong</h2>
+            <p id="errorMessage">Failed to load questions. Please refresh the page.</p>
+            <button id="retryBtn" class="retry-btn">Retry</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
